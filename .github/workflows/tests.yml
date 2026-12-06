@@ -1,0 +1,87 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: tests (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Cache the recognition model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/facelab/models
+          key: facelab-models-sface-2021dec
+
+      - name: Fetch the recognition model
+        run: python -m facelab models --download recognition
+
+      - name: Show the environment
+        run: python -m facelab info
+
+      - name: Run the tests
+        run: python -m pytest
+
+  package:
+    name: package builds with the models inside
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build a wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
+
+      - name: Check the wheel contains the bundled models
+        run: |
+          python - <<'PY'
+          import glob, sys, zipfile
+
+          wheel = glob.glob("dist/*.whl")[0]
+          names = zipfile.ZipFile(wheel).namelist()
+          required = [
+              "facelab/models_data/face_detection_yunet_2023mar.onnx",
+              "facelab/models_data/facial_expression_recognition_mobilefacenet_2022july.onnx",
+              "facelab/data/sample_face.jpg",
+          ]
+          missing = [name for name in required if name not in names]
+          print(wheel, len(names), "files")
+          if missing:
+              print("missing from the wheel:", missing)
+              sys.exit(1)
+          PY
