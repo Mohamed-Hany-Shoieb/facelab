@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in the pipeline does not do what the README says it does
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Run `python -m facelab info` first and paste its output below. It prints
+        the Python, OpenCV and NumPy versions and where each model resolved from,
+        which is usually enough to find the problem.
+
+        Accuracy on your own photos is not a bug: the README claims no benchmark
+        number. Use `facelab evaluate` for that (see docs/evaluation.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The exact command and what it printed or produced.
+      placeholder: |
+        $ python -m facelab analyze photo.jpg
+        ...
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected instead
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "`python -m facelab info` output"
+      render: shell
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: facelab version
+      placeholder: "0.1.0 (`python -m facelab --version`)"
+    validations:
+      required: false
+
+  - type: textarea
+    id: input
+    attributes:
+      label: The input
+      description: |
+        If the failure depends on the image or video, describe it: size, where
+        the face sits in the frame, lighting, what the detector scored it.
+        Do not post a photo of someone who has not agreed to be in a public
+        issue. A public-domain or synthetic image is fine, and so is a
+        description.
+    validations:
+      required: false

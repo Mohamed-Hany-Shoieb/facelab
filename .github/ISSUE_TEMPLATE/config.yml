@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Known failure modes
+    url: https://github.com/Mohamed-Hany-Shoieb/facelab/blob/main/docs/limitations.md
+    about: Small faces, masks, extreme yaw, no liveness check - read this before filing.
+  - name: Measuring accuracy on your own photos
+    url: https://github.com/Mohamed-Hany-Shoieb/facelab/blob/main/docs/evaluation.md
+    about: facelab evaluate, and how to read the genuine/impostor gap.

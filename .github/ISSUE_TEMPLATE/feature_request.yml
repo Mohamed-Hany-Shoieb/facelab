@@ -1,0 +1,50 @@
+name: Feature request
+description: A stage, a command or a measurement this project should have
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The pipeline has three replaceable stages: detect, align, and then
+        expression plus embedding. A request that fits one of those seams is
+        much easier to take than one that needs a new pipeline.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do that you cannot do now
+      description: The task, not the API. What you would run and what it should return.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you think it should look like
+      description: A command, a function signature, a flag. Rough is fine.
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you tried instead
+      description: Existing commands, another library, doing it by hand.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the pipeline
+      options:
+        - detection
+        - alignment
+        - expression recognition
+        - face recognition / gallery
+        - CLI
+        - evaluation
+        - documentation
+        - packaging
+    validations:
+      required: true

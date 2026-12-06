@@ -1,7 +1,14 @@
 # facelab
 
+[![tests](https://github.com/Mohamed-Hany-Shoieb/facelab/actions/workflows/tests.yml/badge.svg)](https://github.com/Mohamed-Hany-Shoieb/facelab/actions/workflows/tests.yml)
+[![python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue)](pyproject.toml)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
+
 Face detection, face recognition and facial expression recognition in one small
 Python package, built on OpenCV's DNN module.
+
+Version 0.1.0, pre-1.0: the public API may change in a minor release, and the
+numbers below are the only ones this project claims.
 
 ```
   image
@@ -46,6 +53,11 @@ stage 2: recognition
 .../facelab/data/sample_face.jpg  512x512  1 face
     #1  box 178,63 90x113  score 0.93  emotion happy (100%)  identity eileen_collins (1.00)
 ```
+
+That is real output, not a mock-up: box, landmarks, the enrolled name and its
+similarity, and the expression label, on the bundled NASA portrait.
+
+![facelab output on the bundled sample: a green box around the face labelled eileen_collins 1.00, happy 100%](docs/demo_output.jpg)
 
 Install as a package if you want the `facelab` command on your PATH:
 
@@ -260,6 +272,7 @@ enrolled it.
 
 ```
 facelab/
+├── .github/             CI, issue forms, pull request template, dependabot
 ├── facelab/
 │   ├── detector.py      YuNet wrapper, Face dataclass
 │   ├── align.py         5-point similarity alignment
@@ -276,8 +289,36 @@ facelab/
 ├── examples/            sample photos and their credits
 ├── docs/                architecture, limitations, evaluation
 ├── MODELS.md            model sources and licences
+├── CONTRIBUTING.md      setup, tests, what a pull request should carry
+├── CHANGELOG.md         what changed, per version
+├── SECURITY.md          how to report, and what is out of scope
 └── pyproject.toml
 ```
+
+## Development
+
+```bash
+git clone https://github.com/Mohamed-Hany-Shoieb/facelab.git
+cd facelab
+python -m pip install -e ".[dev]"
+python -m pytest
+```
+
+On a clean checkout that is 29 passed and 7 skipped in under a second: the
+seven that need the recognition stage skip until the SFace model is there. To run all
+of them, `python -m facelab models --download recognition` first, then
+`python -m pytest` prints **36 passed**. CI runs the same suite on Python 3.9,
+3.11 and 3.13, and builds a wheel to check the bundled models are inside it.
+
+Setup details, the conventions the code follows, and how to add a model:
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Contributing
+
+Bug reports, failure modes with a sample, and measurements from
+`facelab evaluate` on your own data are all welcome. What the project will not
+take, and why, is in [CONTRIBUTING.md](CONTRIBUTING.md). This project follows
+the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## Provenance
 
@@ -309,3 +350,9 @@ and is not in git.
 MIT for the code (see [LICENSE](LICENSE)). The models keep their own licences,
 listed in [MODELS.md](MODELS.md). The example photographs are public-domain US
 government works, credited in [examples/README.md](examples/README.md).
+
+## Citing it
+
+If you use this in something you write up, link the repository rather than
+citing it as a paper: the models are the contribution, the pipeline is glue
+around them. Point at [MODELS.md](MODELS.md) for the upstream sources.
