@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/Mohamed-Hany-Shoieb/facelab/actions/workflows/tests.yml/badge.svg)](https://github.com/Mohamed-Hany-Shoieb/facelab/actions/workflows/tests.yml)
 [![python](https://img.shields.io/badge/python-3.9%20%7C%203.11%20%7C%203.13-blue)](pyproject.toml)
+[![pypi](https://img.shields.io/pypi/v/facelab.svg)](https://pypi.org/project/facelab/)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
 Face detection, face recognition and facial expression recognition in one small
@@ -59,19 +60,20 @@ similarity, and the expression label, on the bundled NASA portrait.
 
 ![facelab output on the bundled sample: a green box around the face labelled eileen_collins 1.00, happy 100%](docs/demo_output.jpg)
 
-Install as a package if you want the `facelab` command on your PATH. There is no
-PyPI release yet, so this installs from the repository itself:
+Install as a package if you want the `facelab` command on your PATH:
 
 ```bash
-python -m pip install -e .                                            # from a clone
+python -m pip install facelab                                                    # from PyPI
 
-python -m pip install "git+https://github.com/Mohamed-Hany-Shoieb/facelab.git"   # no clone
+python -m pip install -e .                                                       # from a clone
+
+python -m pip install "git+https://github.com/Mohamed-Hany-Shoieb/facelab.git"    # from GitHub
 
 facelab analyze photo.jpg --json
 ```
 
-A PyPI release will follow. Until then `pip install facelab` fails with "No
-matching distribution found", so use one of the two lines above.
+The PyPI release is 0.1.0. The git line gives you the newest commit instead of
+the last release.
 
 ## Commands
 
